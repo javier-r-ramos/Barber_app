@@ -1,20 +1,39 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Barber Web
 
-# Run and deploy your AI Studio app
+Management platform for barbershops: clients book appointments online, and the shop manages barbers, services and loyalty points.
 
-This contains everything you need to run your app locally.
+**[Live demo](https://barberjr.netlify.app/)**
 
-View your app in AI Studio: https://ai.studio/apps/drive/1qkaIutT1s_netwHVUYkuZ8NXIxhso_t1
+## Features
 
-## Run Locally
+- Sign in with email and password or with Google (OAuth)
+- Barber profiles with specialties, schedule and reviews
+- Appointment booking and appointment history
+- Loyalty points: earned on completed appointments and redeemable when booking
+- Three roles: client, barber and admin
+- Admin panels for barbers, services, users and appointments
 
-**Prerequisites:**  Node.js
+## Stack
 
+React · TypeScript · Vite · Tailwind CSS · Supabase · Capacitor (Android and iOS) · PWA
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Run locally
+
+Requires Node.js.
+
+```bash
+npm install
+npm run dev
+```
+
+The Supabase URL and public (anon) key are set in `supabaseClient.ts`. To use your own backend, replace them with the values of your Supabase project.
+
+## Project structure
+
+| Folder | Content |
+|:--|:--|
+| `pages/` | Screens for clients and administrators |
+| `components/` | Shared layout |
+| `context/` | Authentication state |
+| `services/` | Data access with Supabase |
+| `android/`, `ios/` | Capacitor native projects |
